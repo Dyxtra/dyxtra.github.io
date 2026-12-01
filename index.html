@@ -6,27 +6,173 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Dyxtra.com, obviously</title>
 
-	<link rel="stylesheet" type="text/css" href="default.css">
+	<link rel="stylesheet" type="text/css" href="./css/default.css">
+  <link rel="stylesheet" type="text/css" href="./css/stack.css">
+  <link rel="stylesheet" type="text/css" href="./css/timeline.css">
 </head>
 
-<body style="margin: 0; background: #000 url(i/bg.webp) no-repeat top center;">
+<body>
 
-<!-- page block -->
-<div style="display: flex; flex-direction: column; justify-content: space-between; width:100%; max-width: 1380px; height: 3800px; margin: auto;">
+<!-- ACHIEVEMENT NOTIFICATION -->
+<div id="toastNotification" aria-live="polite"></div>
+
+<!-- GAME STACKS -->
+<div id="gameContainer"></div>
+
+<!-- news ticker -->
+<div class="news-ticker">
+    <div class="news-ticker-content">
+        <span class="latest">LATEST ADDITIONS</span>
+        <span id="tickerContent"></span>
+    </div>
+</div>
+
+<!-- image viewer -->
+<dialog id="imageViewer">
+    <button class="viewer-close" aria-label="Close image">&times;</button>
+
+    <div class="viewer-loader">
+        <div class="spinner"></div>
+        <span>Loading image...</span>
+    </div>
+
+    <div class="viewer-error">
+        Failed to load image.
+    </div>
+
+    <img id="viewerImage" src="" alt="">
+</dialog>
+
+<!-- TIMELINE -->
+<div class="timeline no-click-effect">
+
+  <section class="tls" aria-label="timeline">
+    <div class="tls__wrap">
+      <h3 class="tls__h">Short history of Zombie Genocider Achievements</h3>
+      <ol class="tls__list" role="list">
+
+        <li class="tls__item">
+          <details class="tls__d" name="tls" open>
+            <summary class="tls__sum">
+              <span class="tls__date"><span class="tls__meta">53,594</span><time class="tls__yr" datetime="2006-08">aug 2006</time></span>
+              <span class="tls__ti">Zombie Genocider</span>
+              <span class="tls__pm" aria-hidden="true"></span>
+            </summary>
+            <p class="tls__panel">Capcom introduces the <b>Zombie Genocider</b> achievement in <i>Dead Rising</i> with a kill requirement of <b>[🧟53,594]</b> zombies, based on the population of the town of Willamette where the game takes place.</p>
+           </details>
+        </li>
+
+
+        <li class="tls__item">
+          <details class="tls__d" name="tls">
+            <summary class="tls__sum">
+              <span class="tls__date"><span class="tls__meta">53,595</span><time class="tls__yr" datetime="2008-11">nov 2008</time></span>
+              <span class="tls__ti">Zombie Genocidest</span>
+              <span class="tls__pm" aria-hidden="true"></span>
+            </summary>
+            <p class="tls__panel">Valve raises the bar in their co-op zombie shooter <i>Left 4 Dead</i> by upping the zombie kill count by one <b>[🧟53,595]</b> as a nod to the original <i>Dead Rising</i> achievement.<br><br>The <i>Crash Course</i> DLC for L4D released in 2009 adds the <b>THE LITTLEST GENOCIDE</b> achievement for killing <b>[🧟5,359]</b> zombies.</p>
+           </details>
+        </li>        
+
+        <li class="tls__item">
+          <details class="tls__d" name="tls">
+            <summary class="tls__sum">
+              <span class="tls__date"><span class="tls__meta">53,596</span><time class="tls__yr" datetime="2010-09">sep 2010</time></span>
+              <span class="tls__ti">Z-Genocider 2</span>
+              <span class="tls__pm" aria-hidden="true"></span>
+            </summary>
+            <p class="tls__panel">Not to be outdone, Capcom strikes back with the aptly named <b>Z-Genocider 2: Genocide Harder</b> <b>[🧟53,596]</b> and <b>Zombie Genocide Master</b> <b>[🧟72,000]</b> in <i>Dead Rising 2</i>.</p>
+           </details>
+        </li>    
+
+        <li class="tls__item">
+          <details class="tls__d" name="tls">
+            <summary class="tls__sum">
+              <span class="tls__date"><span class="tls__meta">53,596</span><time class="tls__yr" datetime="2010-11">nov 2010</time></span>
+              <span class="tls__ti">Genocidiary</span>
+              <span class="tls__pm" aria-hidden="true"></span>
+            </summary>
+            <p class="tls__panel">Developer Housemarque matches the <b>[🧟53,596]</b> kill count for their game <i>Dead Nation</i> instead of adding +1. The kill count was later changed to <b>[🧟53,597]</b> for the PS4 release in 2014.</p>
+           </details>
+        </li>  
+        
+        <li class="tls__item">
+          <details class="tls__d" name="tls">
+            <summary class="tls__sum">
+              <span class="tls__date"><span class="tls__meta">53,597</span><time class="tls__yr" datetime="2013-11">nov 2013</time></span>
+              <span class="tls__ti">Master of Massacre</span>
+              <span class="tls__pm" aria-hidden="true"></span>
+            </summary>
+            <p class="tls__panel"><i>Dead Rising 3</i> increases the tally with <b>Master of Massacre</b> <b>[🧟53,597]</b>, plus a reference to <i>Left 4 Dead</i> with the <b>Left 100,004 Dead</b> <b>[🧟100,004]</b> achievement.<br><br><i>Dead Island: Epidemic</i> would use the same <b>[🧟53,597]</b> for <b>Zombie Genociderer</b> in November 2014.</p>
+           </details>
+        </li>         
+
+        <li class="tls__item">
+          <details class="tls__d" name="tls">
+            <summary class="tls__sum">
+              <span class="tls__date"><span class="tls__meta">53,598</span><time class="tls__yr" datetime="2016-12">dec 2016</time></span>
+              <span class="tls__ti">Z-Genocider 4: The Return</span>
+              <span class="tls__pm" aria-hidden="true"></span>
+            </summary>
+            <p class="tls__panel">Capcom keeps the party rolling in <i>Dead Rising 4</i> with <b>Z-Genocider 4: The Return [🧟53,598]</b> and <b>Left 100,004 Dead 2</b>, this time requiring a whopping <b>[🧟200,008]</b> kills!</p>
+           </details>
+        </li>    
+
+        <li class="tls__item">
+          <details class="tls__d" name="tls">
+            <summary class="tls__sum">
+              <span class="tls__date"><span class="tls__meta">53,599</span><time class="tls__yr" datetime="2020">2020?</time></span>
+              <span class="tls__ti">Z-GENOCIDEST 2: EPISODE 2</span>
+              <span class="tls__pm" aria-hidden="true"></span>
+            </summary>
+            <p class="tls__panel">The release of <i>Left 4 Dead 2</i> in November 2009 originally did not include a Zombie Genocider achievement but this was rectified (much) later in a 2020 update with the addition of <b>Z-GENOCIDEST 2: EPISODE 2 [🧟53,599]</b>.</p>
+           </details>
+        </li> 
+
+        <li class="tls__item">
+          <details class="tls__d" name="tls">
+            <summary class="tls__sum">
+              <span class="tls__date"><span class="tls__meta">53,600</span><time class="tls__yr" datetime="2021-10">oct 2021</time></span>
+              <span class="tls__ti">Good Riddence!</span>
+              <span class="tls__pm" aria-hidden="true"></span>
+            </summary>
+            <p class="tls__panel">Turtle Rock Studios, formerly part of Valve & creators of L4D, continue the tradition with <b>Good Riddence! [🧟53,600]</b> in their new zombie shooter <i>Back 4 Blood</i>.</p>
+           </details>
+        </li>         
+
+        <li class="tls__item">
+          <details class="tls__d" name="tls">
+            <summary class="tls__sum">
+              <span class="tls__date"><span class="tls__meta">53,601</span><time class="tls__yr" datetime="2026-03">mar 2026</time></span>
+              <span class="tls__ti">Who's Counting Anyway?</span>
+              <span class="tls__pm" aria-hidden="true"></span>
+            </summary>
+            <p class="tls__panel">Who's counting? Well apparently John Carpenter is, with a kill count of [🧟53,601] for the <b>Who's Counting Anyway?</b> achievement in <i>John Carpenter's Toxic Commando.</i></p>
+           </details>
+        </li> 
+   
+        <li class="tls__item">
+          <details class="tls__d" name="tls">
+            <summary class="tls__sum">
+              <span class="tls__date"><span class="tls__meta">53,602</span><time class="tls__yr" datetime="2026-07">jul 2026</time></span>
+              <span class="tls__ti">SUPER MEGA GENOCIDER DELUXE</span>
+              <span class="tls__pm" aria-hidden="true"></span>
+            </summary>
+            <p class="tls__panel">Two games release in July 2026 with the same <b>[🧟53,602]</b> kill count achievements. <i>Nazi Zombies</i> with <b>SUPER MEGA GENOCIDER DELUXE</b> and <i>Killing Floor 3</i> with <b>Headcount</b> as part of its Operation: Shadow Hunter update.</p>
+           </details>
+        </li> 
+
+      </ol>
+    </div>
+  </section>
 
 </div>
 
-<!-- footer -->
-<div style="position: absolute; top: 3780px; left: 50%; margin-left: -100px; width: 200px; text-align: center;"><b>© MMXXVI</b></div>
-
-<!-- chat button -->
-<!-- <button type="button" class="btn btn-success" onclick="tidioChatApi.open();" style="background-color:#00c100; color: black; border: 0px; border-radius: 3px; padding: 10px; cursor: pointer; position: absolute; top: 260px; left: 50%; width: 300px; margin-left: -480px;"><b>Click to chat with one of our operators!</b></button> -->
-
 <!-- archive links -->
-<div style="position: absolute; top: 600px; left: 50%; margin-left: -180px; border-radius: 20px; background: rgba(0, 0, 0, 0.5); padding: 10px; width: 340px;">
-<span style="float:right; writing-mode: vertical-rl; text-orientation: mixed;"><b>O L D  //  A R C H I V E</b></span>
+<div  class="archive">
+  <b>O L D // O B S O L E T E // A R C H I V E</b><br><br>
 	<a href="coh">COH Replay Analyzer</a><br>
-	<h5>For Company of Heroes, used and recommended by the pros :)<br>Featured on the <a href="http://www.gamefire.com" target="_blank">Tales of Heroes</a> podcast.</h5>
+	<h5>For Company of Heroes<br>Used and recommended by the pros :)<br>Featured on the <a href="http://www.gamefire.com" target="_blank">Tales of Heroes</a> podcast.</h5>
 	<br><br>
 	<a href="sander">Source Auto-Named Demo Recorder</a><br>
 	<h5>Helping you record Source Engine demos.</h5>	
@@ -36,46 +182,49 @@
 </div>
 
 <!-- insets -->
-<figcaption style="position: absolute; top: 240px; left: 50%; margin-left: 285px; width: 380px;  color: #f1d011; background: rgba(0, 0, 0, 0.25);">We are branching out beyond zombies!<br>From Alien to Zombie, you name it - we kill it.<br><small><i>"Look, man. I only need to know one thing: where they are &#128073 "</i><small></figcaption>
-<figure style="position: absolute; top: 590px; left: 50%; margin-left: 520px; width: 380px;  height: 104px; transform: rotate(4deg); ">
+<figcaption style="position: absolute; top: 195px; left: 50%; margin-left: 275px; width: 380px;  color: #f1d011; background: rgba(0, 0, 0, 0.5);">We are branching out beyond zombies!<br>From Alien to Zombie, you name it - we kill it.<br><small><i>"Look, man. I only need to know one thing: where. they. are. &#128073 "</i><small></figcaption>
+
+<figure style="position: absolute; top: 355px; left: 50%; margin-left: 520px; width: 380px;  height: 104px; transform: rotate(4deg); z-index: 999">
 	<img src="v/aliensfe.webp" style="border-radius: 8px; border-bottom: 3px solid #f1d011;">
 </figure>
+
+<div class="nop2w">no "pay 2 win" unlock dlc was used for any game</div>
 
 <img src="v/laser.webp" alt="" style="position: absolute; top: 835px; left: 50%; margin-left: -920px; width: 640px;  height: 20px; transform: rotate(-35deg); border-radius: 50%;">
 <img src="i/dr.png" alt="" style="position: absolute; top: 810px; left: 50%; margin-left: -628px; width: 136px;  height: 104px;">
 
-<figure style="position: absolute; top: 1720px; left: 50%; margin-left: -600px; width: 256px;  height: 144px; border-radius: 8px;">
+<figure style="position: absolute; top: 2020px; left: 50%; margin-left: -600px; width: 256px;  height: 144px; border-radius: 8px; z-index: 999;">
 	<img src="v/deadrising.webp" style="border-radius: 8px; border-bottom: 3px solid #e50400;">
 	<figcaption style="color: #fff;">The first Zombie Genocider achievement, obtained March 2007.</figcaption>
 </figure>
 
-<img src="v/re4_snipe.webp" alt="" style="position: absolute; top: 1250px; left: 50%; margin-left: -240px; width: 86px;  height: 86px; transform: rotate(-8deg); border-radius: 50%; border: 2px solid #e50400;">
+<img src="v/re4_snipe.webp" alt="" style="position: absolute; top: 1260px; left: 50%; margin-left: -260px; width: 86px;  height: 86px; transform: rotate(-8deg); border-radius: 50%; border: 2px solid #e50400;  z-index: 999">
 
-<figure style="position: absolute; top: 1380px; left: 50%; margin-left: 135px; transform: rotate(3deg); ">
+<figure style="position: absolute; top: 1315px; left: 50%; margin-left: 135px; transform: rotate(3deg); z-index: 999">
 	<img src="v/re4vr.webp" style="width: 120px;  height: 85px; border-radius: 8px; border-bottom: 3px solid #e50400;">
 </figure>
 
-<figure style="position: absolute; top: 1850px; left: 50%; margin-left: 135px; transform: rotate(3deg); ">
+<figure style="position: absolute; top: 1870px; left: 50%; margin-left: 135px; transform: rotate(3deg); z-index:999">
 	<img src="v/remake_knifetyrant.webp" style="width: 120px;  height: 78px; border-radius: 8px; border-bottom: 3px solid #e50400;">
 	<figcaption style="color: #fff;background: rgba(0, 0, 0, 0.5);">Knife v. Tyrant</figcaption>
 </figure>
 
-<figure style="position: absolute; top: 2125px; left: 50%; margin-left: 135px; transform: rotate(3deg); ">
-	<a href="i/re2r.jpg" target="_blank"><img src="i/re2r_th.jpg" style="width: 120px;  height: 68px; border-radius: 8px; border-bottom: 3px solid #e50400;"></a>
+<figure style="position: absolute; top: 2100px; left: 50%; margin-left: 135px; transform: rotate(3deg); z-index:999">
+	<img class="thumbnail" src="i/re2r_th.jpg" style="width: 120px;  height: 68px; border-radius: 8px; border-bottom: 3px solid #e50400;" data-full="i/re2r.jpg" alt="OMG-Z">
 	<figcaption style="color: #fff;background: rgba(0, 0, 0, 0.5);">🧟🧟🧟</figcaption>
 </figure>
 
-<figure style="position: absolute; top: 2930px; left: 50%; margin-left: 140px; transform: rotate(3deg); ">
-	<a href="i/re4r_pro_splus.webp" target="_blank"><img src="i/re4r_pro_splus_th.jpg" style="width: 120px;  height: 67px; border-radius: 8px; border-bottom: 3px solid #e50400;"></a>
+<figure style="position: absolute; top: 3075px; left: 50%; margin-left: 140px; transform: rotate(3deg); z-index:999">
+	<img class="thumbnail" src="i/re4r_pro_splus_th.jpg" style="width: 120px;  height: 67px; border-radius: 8px; border-bottom: 3px solid #e50400;" data-full="i/re4r_pro_splus.webp" alt="RE4R Pro S-Plus">
 </figure>
 
-<figure style="position: absolute; top: 3025px; left: 50%; margin-left: -255px; transform: rotate(-3deg); ">
-	<a href="i/re4r_notime.jpg" target="_blank"><img src="i/re4r_notime_th.jpg" style="width: 120px;  height: 67px; border-radius: 8px; border-bottom: 3px solid #e50400;"></a>
+<figure style="position: absolute; top: 3200px; left: 50%; margin-left: -255px; transform: rotate(-3deg); z-index:999">
+	<img class="thumbnail" src="i/re4r_notime_th.jpg" style="width: 120px;  height: 67px; border-radius: 8px; border-bottom: 3px solid #e50400;" data-full="i/re4r_notime.jpg" alt="RE4R No Time">
 </figure>
 
-<figure style="transform: rotate(4deg); position: absolute; top: 3245px; left: 50%; margin-left: 140px; transform: rotate(3deg); ">
-	<a href="i/recvxhd_arank.webp" target="_blank"><img src="i/recvxhd_arank_th.jpg" style="width: 120px;  height: 68px; border-radius: 8px; border-bottom: 3px solid #e50400;"></a>
-	<figcaption style="text-align: left; color: #90cd32; background: rgba(0, 0, 0, 0.25);">
+<figure style="position: absolute; top: 3440px; left: 50%; margin-left: 140px; transform: rotate(3deg); z-index:999">
+  <img class="thumbnail" src="i/recvxhd_arank_th.jpg" style="width: 120px;  height: 68px; border-radius: 8px; border-bottom: 3px solid #e50400;" data-full="i/recvxhd_arank.webp" alt="RECVXHD">
+	<figcaption style="text-align: left; color: #90cd32; background: rgba(0, 0, 0, 0.5);">
 		<small>
 		<b>*A-RANK REWARD</b><br>
 		⏱️ Time under 4:30<br>
@@ -85,9 +234,29 @@
 	</figcaption>	
 </figure>
 
-<img src="v/toast.webp" alt="" style="position: absolute; top: 1986px; left: 50%; margin-left: -187px; width: 62px;  height: 62px; border-radius: 50%;">
-<img src="v/visor.gif" alt="" style="position: absolute; top: 3480px; left: 50%; margin-left: -644px; width: 37px;  height: 26px;">
+<div class="ra">retroachievements.org</div>
+<figure style="transform: rotate(4deg); position: absolute; top: 3580px; left: 50%; margin-left: 630px; z-index:999">
+	<img class="thumbnail" src="i/omgz_leaderboard_th.png" style="width: 120px;  height: 68px; border-radius: 8px; border-bottom: 3px solid #e50400;" data-full="i/omgz_leaderboard.png" alt="OMG-Z">
+	<figcaption style="text-align: left; background: rgba(0, 0, 0, 0.5);">
+		<small>A familiar kill count<br>on the leaderboard 😉</small>
+	</figcaption>	
+</figure>
 
-<script src="https://code.tidio.co/ipyhprpgqcznjururxa67bd1cxb1w5rg.js" async></script>
+<img src="v/visor.gif" alt="" style="position: absolute; top: calc(var(--page-height) - 320px); left: 50%; margin-left: -644px; width: 37px;  height: 26px;">
+
+<!-- footer -->
+<div class="footer">© MMXXVI</div>
+
+<!-- JS -->
+<script src="./js/main.js"></script>
+<script src="./js/blood.js"></script>
+<script src="./js/data.js"></script>
+
+<script>
+  renderAchievements();
+  addNewest();
+</script>
+
+<!-- <script src="https://code.tidio.co/ipyhprpgqcznjururxa67bd1cxb1w5rg.js" async></script> !-->
 </body>
 </html>

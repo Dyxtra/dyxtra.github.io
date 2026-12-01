@@ -1,0 +1,1031 @@
+/* =================================
+   GAME GROUPS
+================================= */
+#gameContainer {
+	position: absolute;
+	top: 250px;
+	left: 50%;
+	margin-left: -655px;
+	width: 1310px;
+    min-height: 100px;
+	/*background-color: rgba(250,250,250,1);*/
+}
+
+.game-section {
+    position: absolute;
+    margin: 0;
+    left: var(--game-x, 20px);
+    top: var(--game-y, 20px);
+    max-width: calc(100% - 24px);
+}
+
+.game-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Future Rot";
+    padding-bottom: 10px;
+}
+
+.game-heading .title {
+    margin: 5px 0 0 0;
+    font-size: 14px;
+    color: white;
+}
+
+.game-heading .platform {
+    margin: 5px 10px 0 0;
+    font-size: 10px;
+    font-weight: 700;
+    color: #f0f2f5;
+    background: rgba(185,195,210,.18);
+    border: 1px solid #aeb9c8;
+    padding: 2px 4px 2px 4px;
+    border-radius: 4px;
+    letter-spacing: .7px;
+     
+}
+
+.game-heading .completion {
+    -webkit-text-stroke: 1px #ca3735;
+    color: #f9d12e;
+}
+
+/* =================================
+   ACHIEVEMENT STACK
+================================= */
+.achievement-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.achievement {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: var(--toast-width);
+    min-height: var(--toast-height);
+    padding: 0px;
+
+    background: var(--toast-bg);
+    color: var(--toast-text);
+
+    border: var(--toast-border);
+    /* border-left: 5px solid var(--accent); */
+    border-radius: var(--toast-radius);
+
+    /*box-shadow: 0 5px 24px rgba(0,0,0,1);*/
+    box-shadow: var(--achievement-shadow);
+
+    margin-top: calc(var(--overlap) * -1);
+
+    transition: transform .2s ease;
+
+    cursor: pointer;
+
+}
+
+.achievement:first-child {
+    margin-top: 0;
+}
+
+.achievement:hover {
+    /*
+    transform-origin: center top;    */
+    transform: translateY(-10px) scale(1.1);
+    z-index: 9999 !important;
+}
+
+.achievement:hover .achievement-tooltip {
+    opacity: 1;
+}
+
+.achievement-icon {
+    width: var(--icon-width);
+    height: var(--icon-height);
+    min-width: var(--icon-width);
+
+    border-radius: var(--icon-radius);
+    background: var(--icon-bg);
+    border: 2px solid var(--icon-border);
+
+    margin: var(--icon-margin);
+    margin-right: 14px;    
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 29px;
+    box-shadow: var(--icon-shadow);
+}
+
+.trophy-image {
+    width: 28px;
+    height: 28px;
+    /*
+    display: block;    
+    object-fit: contain;
+    border-radius: inherit;    
+    */
+}
+
+.ps-image {
+    width: 24px;
+    height: 24px;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    right: 15px;
+}
+
+.achievement-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: inherit;
+}
+
+.popup-icon .achievement-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.achievement-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.achievement-title-row {
+    display: flex;
+    align-items: center;
+    /* flex-wrap: wrap;*/
+    overflow: hidden;
+    white-space: nowrap;   
+    gap: 7px;
+}
+
+.achievement-title {
+    font-size: 16px;
+    font-weight: 600;
+    font-family: var(--platform-font);
+    font-weight: var(--title-weight);    
+    outline: none;
+    overflow-wrap: anywhere;
+    overflow: hidden;
+    white-space: nowrap;    
+}
+
+.achievement-description {
+    color: var(--muted);
+    font-size: 12px;
+    font-family: var(--platform-font);
+    font-weight: 400;    
+    margin-top: 5px;
+    outline: none;
+    overflow-wrap: anywhere;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.achievement-score {
+    color: var(--score-color);
+    font-family: var(--platform-font);
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+.achievement-label {
+    position: absolute;
+    top: 5px;
+    right: calc(10px + (var(--toast-radius) / 4)); /* to account for xbox toast rounding */
+    padding: 2px 4px 2px 4px;
+    /* font-family: var(--platform-font);*/
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;    
+    color: var(--label-color);
+    background: var(--label-bg);
+    border: var(--label-border);
+    border-radius: var(--label-radius);
+}
+
+.achievement-tooltip {
+    position: absolute;
+    bottom: 100%; /* Position above the div */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: black;
+    color: #fff;
+    padding: 0px 10px 0px 10px;
+    border-radius: 2px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease-in-out;
+    z-index:999;
+}
+
+.empty {
+    color: var(--muted);
+    font-style: italic;
+}
+
+.nozombie {
+    width: var(--toast-width);
+    height: calc(var(--toast-height) / 1.8);
+    text-align: center;   
+    border-radius: 5px;
+    margin-bottom: -5px;
+    background: repeating-linear-gradient(
+        135deg,
+        #000,
+        #000 10px,
+        #f1d011 10px,
+        #f1d011 20px
+    );
+}
+
+.nozombie-content {
+    font-family: "Future Rot";
+    font-size: 18px;
+    letter-spacing: 10px;
+    background-color: #f1d011;
+    margin:0;
+    padding: 2px 5px 2px 5px;
+    color: #000
+}
+
+/* =================================
+  HOLOGRAPHIC EFFECT
+================================= */
+.achievement.holo-background-effect {
+    position: relative;
+    isolation: isolate;
+    transform: scale(var(--holo-toast-scale)) translateY(var(--holo-toast-translate)) perspective(900px) rotateX(var(--holo-toast-rotate-x, 0deg)) rotateY(var(--holo-toast-rotate-y, 0deg));
+    transform-style: preserve-3d;
+    transition: transform 180ms ease-out;
+    will-change: transform;
+}
+
+.achievement .achievement-holo-foil {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: scale(1.06);
+    transform-origin: center;
+    transition: opacity 180ms ease;
+
+    background:
+        radial-gradient(circle at var(--holo-x, 50%) var(--holo-y, 50%), rgba(255,255,255,1), transparent 45%),
+        conic-gradient(from 35deg at var(--holo-x, 50%) var(--holo-y, 50%),
+            rgba(255,245,120,.95), rgba(255,80,180,.88), rgba(100,80,255,.9), rgba(70,255,220,.9), rgba(255,245,120,.95));           
+            
+    background-size: 100% 100%, 220% 220%;
+    background-position: center, var(--foil-x, 50%) var(--foil-y, 50%);
+}
+
+.achievement .achievement-holo-bg-image {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+    overflow: hidden;
+    transform: scale(1.06);
+    transform-origin: center;
+    transition: opacity 180ms ease;
+}
+
+.tier-mythic .achievement-holo-bg-image {
+    background-image: url('../i/xbone.svg');
+    background-repeat: repeat;
+    mix-blend-mode: difference;
+}
+
+.tier-platinum .achievement-holo-bg-image {
+    background-image:  url('../i/ps-black.png');
+    background-repeat: repeat;
+    mix-blend-mode: color-dodge;
+}
+
+.tier-mastery .achievement-holo-bg-image {
+    background-image:  url('../i/rabw.webp');
+    background-repeat: repeat;
+    mix-blend-mode: difference;
+}
+
+/*
+.tier-platinum.achievement.holo-background-effect:hover .achievement-description,
+.tier-platinum.achievement.holo-background-effect:hover .achievement-title {
+    color: black;
+}
+*/
+.achievement.holo-background-effect:hover .achievement-holo-bg-image {
+    opacity: .45;
+}
+.achievement.holo-background-effect:hover .achievement-holo-foil {
+    opacity: .65;
+}
+/* Keep the icon and text above the holographic layer and out of its transforms. */
+.achievement.holo-background-effect > .achievement-icon,
+.achievement.holo-background-effect > .achievement-content {
+    position: relative;
+    z-index: 2;
+}
+.achievement.holo-background-effect > .achievement-tooltip {
+    z-index: 3;
+}
+@media (hover: none), (pointer: coarse) {
+    .achievement .achievement-holo-bg-image { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .achievement .achievement-holo-bg-image { transition: none !important; }
+}
+
+.achievement-shine { position: relative; overflow:hidden; }
+
+.achievement-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, #0000 40%, #ffffff40 50%, #0000 60%);
+    translate: -100% 0;
+    transition: translate .8s ease;
+}
+
+.achievement-shine:hover::after { translate: 100% 0; }
+
+
+/* =================================
+   TIERS
+================================= */
+.trophy-tier {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 7px;
+    border-radius: 4px;
+    font-family: var(--platform-font);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    white-space: nowrap;
+}
+
+.trophy-tier.bronze {
+    color: #ffd0a0;
+    background: rgba(176,104,51,.22);
+    border: 1px solid #bd804f;
+}
+
+.trophy-tier.silver {
+    color: #f0f2f5;
+    background: rgba(185,195,210,.18);
+    border: 1px solid #aeb9c8;
+}
+
+.trophy-tier.gold {
+    color: #ffe5a0;
+    background: rgba(220,165,35,.2);
+    border: 1px solid #d6a52d;
+}
+
+.trophy-tier.platinum {
+    color: #d5f3ff;
+    background: rgba(100,185,220,.2);
+    border: 1px solid #78c7e5;
+    box-shadow: 0 0 8px rgba(100,190,230,.2), var(--achievement-shadow);
+}
+
+.achievement.tier-platinum {
+    border: 2px solid transparent;
+
+     background:
+        linear-gradient(var(--toast-bg-grad1),var(--toast-bg-grad2)) padding-box,
+        linear-gradient(135deg, #4f40e9 0%, #6fcaff 100%) border-box;
+      background-clip: padding-box, border-box;
+
+    box-shadow:
+        0 0 3px 2px rgba(130,210,240,.3),
+        0 0 25px rgba(100,190,240,.35),
+        /*0 12px 28px rgba(0,0,0,.85);*/
+        var(--achievement-shadow);
+}
+
+.achievement.tier-mastery {
+    border: 2px solid transparent;
+
+      background:
+        linear-gradient(var(--toast-bg-grad1),var(--toast-bg-grad2)) padding-box,
+        linear-gradient(120deg, #ca8a04 0%,  #fcd400 75%, #ffed8c 100%) border-box;
+      background-clip: padding-box, border-box;
+
+    box-shadow:
+        0 0 3px 2px rgba(255,237,140,.3),
+        0 0 25px rgba(252,212,0,.35),
+        /*0 12px 28px rgba(0,0,0,.85);*/
+        var(--achievement-shadow);
+}
+
+.achievement.tier-mythic {
+    border: 2px solid transparent;
+
+    background:
+        linear-gradient(var(--toast-bg-grad1),var(--toast-bg-grad2)) padding-box,
+        linear-gradient(
+            135deg,
+            #fff1a8,
+            #c5ff8a,
+            #62db72,
+            #a6f4ff,
+            #c5ff8a
+        ) border-box;
+
+    box-shadow:
+        0 -5px 16px rgba(0,0,0,.4),
+        0 0 3px 3px rgba(140,255,130,.3),
+        0 0 25px rgba(100,220,100,.35),
+        /*0 12px 28px rgba(0,0,0,.85);*/
+        0 -5px 16px rgba(0,0,0,.4);
+}
+
+.achievement.tier-mythic .achievement-icon {
+    background: #78f7bb url('../i/mythic.png') no-repeat center center / 100% 100%;
+    /*background: #026031 url('../i/mythic.png') no-repeat center center / 75% 75%;  */  
+    border: 2px solid #b5ff91;
+    box-shadow: 0 0 14px rgba(120,255,100,.65);
+}
+
+/*
+.mythic-label {
+    display: inline-flex;
+    align-items: center;
+    color: var(--mythic-color);
+    font-family: var(--platform-font);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 3px 6px;
+    border: 1px solid var(--mythic-color);
+    border-radius: 3px;
+    background: var(--mythic-bg);
+}
+*/
+
+/* =================================
+   PLATFORM LAYOUTS
+================================= */
+
+/* XBOX 360 */
+.achievement[data-style="xbox360"] {
+    --platform-font: Tahoma, sans-serif;
+    --title-weight: 700;
+    --muted:#aaa;
+    --accent:#90cd32;
+    --toast-bg-grad1: var(--toast-bg);
+    --toast-bg-grad2: var(--toast-bg);     
+    --toast-bg:#3b3f40;
+    --toast-text:#ececec;
+    --toast-border:0px;
+    --toast-radius:50px;
+    --icon-radius:50%;
+    --icon-width: var(--toast-height);
+    --icon-height: var(--toast-height);    
+    --icon-bg:#3b3f40 url('../i/x360.png') no-repeat center center / 90% 90%;
+    --icon-border:0px;
+    --icon-shadow:none;
+    --score-color:#9ce64c;
+    --mythic-color:#c3f77d;
+    --mythic-bg:rgba(80,150,20,.2);
+    --label-color: var(--score-color);
+    --label-bg: #000;
+    --label-border: 0px;
+    --label-radius: 20px;   
+}
+
+/* XBOX ONE */
+.achievement[data-style="xboxone"] {
+    --platform-font: Arial, sans-serif;
+    --title-weight: 600;    
+    --muted:#fff;
+    --accent:#fff;
+    --toast-bg-grad1: var(--toast-bg);
+    --toast-bg-grad2: var(--toast-bg);      
+    --toast-bg:#107c10;
+    --toast-text:#fff;
+    --toast-border:0px solid #383838;
+    --toast-radius:50px;
+    --icon-radius:50%;
+    --icon-width: var(--toast-height);
+    --icon-height: var(--toast-height);
+    --icon-bg:#139313 url('../i/xbone.svg') no-repeat center center / 60% 60%;
+    --icon-border:0px;
+    --icon-shadow:none;
+    --score-color:#62c462;
+    --mythic-color:#a9f477;
+    --mythic-bg:rgba(43,120,36,.25);
+}
+
+/* XBOX SERIES X */
+.achievement[data-style="xboxseries"] {
+    --platform-font: Arial, sans-serif;
+    --title-weight: 600;    
+    --muted:#000;
+    --accent:#107c10;
+    --toast-bg-grad1: var(--toast-bg);
+    --toast-bg-grad2: var(--toast-bg);      
+    --toast-bg:#c8c8c8;
+    --toast-text:#000;
+    --toast-border:0px;
+    --toast-radius:50px;
+    --icon-radius:50%;
+    --icon-width: var(--toast-height);
+    --icon-height: var(--toast-height);    
+    --icon-bg:#fff url('../i/xsx.png') no-repeat center center / 60% 60%;
+    --icon-border:0px;
+    --icon-shadow:none;
+    --score-color:#646464;
+    --mythic-color:#a9f477;
+    --mythic-bg:rgba(43,120,36,.25);
+    --label-color: var(--toast-bg);
+    --label-bg: #000;
+    --label-border: 0px;
+    --label-radius: 20px;    
+}
+
+/* PLAYSTATION 3 */
+.achievement[data-style="ps3"] {
+    --platform-font: Arial, sans-serif;
+    --title-weight: 600;    
+    --muted:#b0c2dd;
+    --accent:#3184dc;
+    /*
+    --toast-bg-grad1: #1b3969;
+    --toast-bg-grad2: #101e3d;      
+    --toast-bg:linear-gradient(120deg,var(--toast-bg-grad1),var(--toast-bg-grad2));
+    */
+    --toast-bg-grad1: var(--toast-bg);
+    --toast-bg-grad2: var(--toast-bg);      
+    --toast-bg:#434550;
+    --toast-text:#fff;
+    --toast-border:0px;
+    --toast-radius:7px;
+    --icon-width: 60px;
+    --icon-height: 60px;      
+    --icon-margin: 10px;
+    --icon-radius:10px;
+    --icon-bg:none;
+    --icon-border: 0px;
+}
+
+/* PLAYSTATION 4 */
+
+.achievement[data-style="ps4"] {
+    --platform-font: "SST Arabic Light", Arial, sans-serif;
+    --title-weight: 600;    
+    --muted:#b3bfd9;
+    --accent:#276de0;
+    --toast-bg-grad1: var(--toast-bg);
+    --toast-bg-grad2: var(--toast-bg);  
+    --toast-bg:#030201;
+    --toast-text:#fff;
+    --toast-border:2px solid #313431;
+    --toast-radius:5px;
+    --icon-radius:1px;
+    --icon-width: 60px;
+    --icon-height: 60px;
+    --icon-margin: 7px;    
+    /*    
+    --icon-bg:radial-gradient(circle,#438ce8,#102e66);
+    --icon-border:#6ea9ff;
+    --icon-shadow:0 0 12px rgba(50,120,255,.3);
+    */
+    --score-color:#8ebaff;
+    --label-color: var(--muted);
+    --label-bg: #000;
+    --label-border: 1px solid #313431;
+    --label-radius: 2px;      
+}
+
+/* PLAYSTATION 5 */
+
+.achievement[data-style="ps5"] {
+    --platform-font: "SST Arabic Light", Arial, sans-serif;
+    --title-weight: 600;    
+    --muted:#9eabc0;
+    --accent:#4384ed;
+    --toast-bg-grad1: #242a39;
+    --toast-bg-grad2: #121722;    
+    --toast-bg:linear-gradient(110deg,var(--toast-bg-grad1),var(--toast-bg-grad2));
+    --toast-text:#fff;
+    --toast-border:1px solid #46516b;
+    --toast-radius:9px;
+    --icon-radius:10px;
+    --icon-width: 60px;
+    --icon-height: 60px;      
+    --icon-margin: 10px;
+    /*   
+    --icon-bg:linear-gradient(145deg,#f1f4fa,#9caac5);
+    --icon-border:#fff;
+    --icon-shadow:0 0 12px rgba(160,190,255,.35);
+    */
+}
+
+/* STEAM */
+.achievement[data-style="steam"] {
+    --platform-font: Arial, sans-serif;
+    --title-weight: 600;    
+    --muted:#a9bed2;
+    --accent:#66a9d8;
+    --toast-bg-grad1: #243c54;
+    --toast-bg-grad2: #15283b;      
+    --toast-bg:linear-gradient(120deg,var(--toast-bg-grad1),var(--toast-bg-grad2));
+    --toast-text:#fff;
+    --toast-border:1px solid #3a5974;
+    --toast-radius:3px;
+    --icon-radius:8px;
+    --icon-width: 60px;
+    --icon-height: 60px;      
+    --icon-bg:linear-gradient(145deg,#4d789a,#182f46);
+    --icon-border:#78a8cc;
+    --icon-shadow:0 0 10px rgba(80,150,210,.2);
+    --score-color:#a9d4ed;
+    --label-color: var(--toast-bg-grad2);
+    --label-bg: var(--muted);
+    --label-border: 0px;
+    --label-radius: 2px;       
+}
+
+/* GFWL */
+.achievement[data-style="gfwl"] {
+    --platform-font: Verdana, Arial, sans-serif;
+    --title-weight: 600;    
+    --muted:#466b8d;
+    --accent:#66a9d8;
+    --toast-bg-grad1: #fdfefe;
+    --toast-bg-grad2: #accef4;
+    --toast-bg: linear-gradient(to bottom,var(--toast-bg-grad1),var(--toast-bg-grad2));
+    --toast-text:#466b8d;
+    --toast-border:5px double #dce4eb;
+    --toast-radius:8px;
+    --icon-radius:8px;
+    --icon-width: 60px;
+    --icon-height: 60px;
+    --icon-bg:#fdfefe url('../i/gfwl.png') no-repeat center center / 90% 90%;
+    --icon-border:#dce4eb;
+    --icon-shadow:0 0 10px rgba(80,150,210,.2);
+    --score-color:#fbc761;
+    --mythic-color:#a9f477;
+    --mythic-bg:rgba(43,120,36,.25);
+}
+
+/* STADIA */
+.achievement[data-style="stadia"] {
+    --platform-font: Arial, sans-serif;
+    --title-weight: 600;    
+    --muted:#fff;
+    --accent:#66a9d8;
+    --toast-bg-grad1: var(--toast-bg);
+    --toast-bg-grad2: var(--toast-bg);      
+    --toast-bg:#2d2e31;
+    --toast-text:#fff;
+    --toast-border:0px;
+    --toast-radius:5px;
+    --icon-radius:2px;
+    --icon-width: 60px;
+    --icon-height: 60px;      
+    --icon-bg: none;
+    --icon-border: 0px;
+    --icon-shadow:0px;
+    --icon-margin: 7px; 
+    --score-color:#fff;
+    --label-color: #000;
+    --label-bg: #00e0ba;
+    --label-border: 0px;
+    --label-radius: 2px;
+}
+
+/* RETROACHIEVEMENTS */
+.achievement[data-style="ra"] {
+    --platform-font: Verdana, Arial, sans-serif;
+    --title-weight: 600;    
+    --muted:#2c97fa;
+    --accent:#66a9d8;
+    --toast-bg-grad1: var(--toast-bg);
+    --toast-bg-grad2: var(--toast-bg);      
+    --toast-bg:#232323;
+    --toast-text:#f5f5f5;
+    --toast-border:1px solid #ffd700; /* #ca8a04 */
+    --toast-radius:12px;
+    --icon-radius:12px;
+    --icon-width: 80px;
+    --icon-height: 80px;      
+    --icon-bg: var(--toast-bg);
+    --icon-border: #ffd700;
+    /*--icon-shadow: 0 0 5px 4px rgba(252,212,0,.2);*/
+    --score-color:#2c97fa;
+    --label-color: #c8c8c8;
+    --label-bg: #161616;
+    --label-border: 1px solid #2a2a2a;
+    --label-radius: 20px;
+}
+
+/* QUEST */
+.achievement[data-style="quest"] {
+    --platform-font: Arial, sans-serif;
+    --title-weight: 600;    
+    --muted:#fff;
+    --accent:#66a9d8;
+    --toast-bg-grad1: var(--toast-bg);
+    --toast-bg-grad2: var(--toast-bg);      
+    --toast-bg:#35444b;
+    --toast-text:#fff;
+    --toast-border:0px;
+    --toast-radius:20px;
+    --icon-radius: 20px 1px 1px 20px;
+    --icon-width: 79px;
+    --icon-height: 65px;      
+    --icon-bg: var(--toast-bg);
+    --icon-border: 0px;
+    --icon-shadow:0 0 10px rgba(80,150,210,.2);
+    --score-color:#fff;
+    --label-color: var(--toast-text);
+    --label-bg: #273338;
+    --label-border: 0px;
+    --label-radius: 5px;     
+}
+
+
+/* MOBILE */
+
+/*
+@media (max-width: 700px) {
+    body {
+        padding: clamp(12px, 3vw, 22px);
+    }
+
+    .achievement-stack {
+        width: 100%;
+        padding-right: 0;
+        padding-left: 0;
+    }
+
+    .achievement {
+        width: min(100%, var(--toast-width));
+    }
+
+    .game-heading {
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    .game-heading h2 {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 420px) {
+    .achievement {
+        min-height: 68px;
+    }
+
+    .achievement-icon {
+        --icon-width: 54px;
+        --icon-height: 54px;
+        margin-right: 10px;
+    }
+
+    .achievement-title {
+        font-size: 14px;
+    }
+
+    .achievement-description {
+        font-size: 11px;
+    }
+
+    .game-heading button {
+        flex: 0 0 auto;
+        padding: 8px;
+        font-size: 12px;
+    }
+}
+*/
+
+/* =========================================
+   ANIMATED POPUP NOTIFICATIONS
+========================================= */
+#toastNotification {
+    position: fixed;
+    left: 0;
+    width: 100%;
+    z-index: 99999;
+    pointer-events: none;
+    display: flex;
+}
+
+#toastNotification .popup {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    width: min(470px, calc(100vw - 30px));
+    min-height: 65px;
+    /*padding: 10px 10px;*/
+    padding: 10px 0px 10px 10px;
+
+    color: white;
+    border-radius: 6px;
+
+    opacity: 0;
+    transform: translateY(100px) scale(.85);
+    overflow: hidden;
+
+    /* box-shadow: 0 12px 35px rgba(0,0,0,.65);*/
+   box-shadow: 0 5px 24px rgba(0,0,0,1);
+}
+
+
+.popup-icon {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    font-size: 34px;
+
+    background: rgba(255,255,255,.15);
+    border: 2px solid rgba(255,255,255,.65);
+
+    opacity: 0;
+}
+
+.popup-content {
+    flex: 1;
+    min-width: 0;
+    opacity: 0;
+    transform: translateX(35px);
+}
+
+.popup-game {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    opacity: .75;
+    margin-bottom: 4px;
+}
+
+.popup-title-row {
+    display: flex;
+    align-items: center;
+    /* flex-wrap: wrap;*/
+    overflow: hidden;
+    white-space: nowrap;  
+    gap: 7px;
+}
+
+.popup-title {
+    font-size: 17px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.popup-description {
+    font-size: 12px;
+    opacity: .8;
+    margin-top: 5px;
+    overflow-wrap: anywhere;
+}
+
+.popup-score {
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    margin-top: 7px;
+}
+
+/* ANIMATION */
+.popup.show {
+    animation: popupEntrance 6.5s ease forwards;
+}
+
+.popup.show .popup-icon {
+    animation: iconReveal 6.5s ease forwards;
+}
+
+.popup.show .popup-content {
+    animation: contentReveal 6.5s ease forwards;
+}
+
+.popup.show .popup-icon.xbox-icon {
+    animation:
+        iconReveal 6.5s ease forwards,
+}
+
+@keyframes popupEntrance {
+    0% {
+        opacity: 0;
+        transform: translateY(100px) scale(.85);
+    }
+
+    8% {
+        opacity: 1;
+        transform: translateY(-8px) scale(1.03);
+    }
+
+    13% {
+        transform: translateY(0) scale(1);
+    }
+
+    82% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    94% {
+        opacity: 0;
+        transform: translateY(-15px) scale(.98);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(100px) scale(.9);
+    }
+}
+
+@keyframes iconReveal {
+    0%, 5% {
+        opacity: 0;
+        transform: scale(.1) rotate(-90deg);
+    }
+
+    13% {
+        opacity: 1;
+        transform: scale(1.15) rotate(0);
+    }
+
+    20% {
+        transform: scale(1);
+    }
+
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes contentReveal {
+    0%, 18% {
+        opacity: 0;
+        transform: translateX(35px);
+    }
+
+    27% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    82% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    95% {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .popup.show,
+    .popup.show .popup-icon,
+    .popup.show .popup-content {
+        animation-duration: .3s;
+    }
+}
+
+
