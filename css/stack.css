@@ -1,24 +1,6 @@
 /* =================================
    GAME GROUPS
 ================================= */
-#gameContainer {
-	position: absolute;
-	top: 250px;
-	left: 50%;
-	margin-left: -655px;
-	width: 1310px;
-    min-height: 100px;
-	/*background-color: rgba(250,250,250,1);*/
-}
-
-.game-section {
-    position: absolute;
-    margin: 0;
-    left: var(--game-x, 20px);
-    top: var(--game-y, 20px);
-    max-width: calc(100% - 24px);
-}
-
 .game-heading {
     display: flex;
     align-items: center;
@@ -31,6 +13,11 @@
     margin: 5px 0 0 0;
     font-size: 14px;
     color: white;
+    text-shadow:
+        -1px -1px 0 black,
+        1px -1px 0 black,
+        -1px  1px 0 black,
+        1px  1px 0 black;  
 }
 
 .game-heading .platform {
@@ -43,6 +30,7 @@
     padding: 2px 4px 2px 4px;
     border-radius: 4px;
     letter-spacing: .7px;
+    max-width: 125px;
      
 }
 
@@ -63,6 +51,7 @@
 .achievement {
     position: relative;
     display: flex;
+    isolation: isolate;
     align-items: center;
     width: var(--toast-width);
     min-height: var(--toast-height);
@@ -1020,12 +1009,13 @@
     }
 }
 
+/*
 @media (prefers-reduced-motion: reduce) {
     .popup.show,
     .popup.show .popup-icon,
     .popup.show .popup-content {
         animation-duration: .3s;
     }
+        
 }
-
-
+*/

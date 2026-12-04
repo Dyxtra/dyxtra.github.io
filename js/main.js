@@ -1,81 +1,4 @@
 // =========================================
-// IMAGE VIEWER
-// =========================================
-const viewer = document.getElementById("imageViewer");
-const viewerImage = document.getElementById("viewerImage");
-
-let imageLoadID = 0;
-
-// Open fullscreen viewer when clicking a thumbnail
-document.querySelectorAll(".thumbnail").forEach(thumbnail => {
-    thumbnail.addEventListener("click", () => {
-
-        const fullImageURL = thumbnail.dataset.full || thumbnail.src;
-
-        // Reset viewer state
-        viewer.classList.remove("loaded", "error");
-        viewerImage.classList.remove("loaded");
-        viewerImage.src = "";
-        viewerImage.alt = thumbnail.alt;
-
-        // Unique ID prevents an older image request from
-        // interfering if another thumbnail is clicked
-        const currentID = ++imageLoadID;
-
-        // Open viewer immediately (spinner is visible)
-        viewer.showModal();
-
-        // Preload full-size image
-        const preloadImage = new Image();
-
-        preloadImage.onload = () => {
-            // Ignore outdated requests
-            if (currentID !== imageLoadID || !viewer.open) return;
-
-            // Image is now loaded; display it
-            viewerImage.src = fullImageURL;
-
-            // Remove loader and fade in image
-            viewer.classList.add("loaded");
-            viewerImage.classList.add("loaded");
-        };
-
-        preloadImage.onerror = () => {
-            // Ignore outdated requests
-            if (currentID !== imageLoadID || !viewer.open) return;
-
-            // Display error message
-            viewer.classList.add("error");
-        };
-
-        // Start loading the full image
-        preloadImage.src = fullImageURL;
-    });
-});
-
-// Close button
-document.querySelector(".viewer-close").addEventListener("click", () => {
-    viewer.close();
-});
-
-// Clicking the image closes it
-viewerImage.addEventListener("click", () => {
-    viewer.close();
-});
-
-// Clicking the dark backdrop closes it
-viewer.addEventListener("click", event => {
-    if (event.target === viewer) {
-        viewer.close();
-    }
-});
-
-// Invalidate any ongoing loading requests when closed
-viewer.addEventListener("close", () => {
-    imageLoadID++;
-});
-
-// =========================================
 // SOUND SETTINGS
 // =========================================
 
@@ -224,7 +147,6 @@ function playGeneratedAchievementSound(platform, tier) {
 
 }
 
-
 // =========================================
 // SHOW ACHIEVEMENT NOTIFICATION
 // =========================================
@@ -288,8 +210,6 @@ function showAchievementNotification(game, achievement) {
         popup.classList.add("tier-" + achievement.tier);
     }
 
-    // Platform/tier appearance is copied from the source achievement below.
-
     // POPUP ICON
     const icon = document.createElement("div");
     icon.className = "popup-icon";
@@ -323,10 +243,11 @@ function showAchievementNotification(game, achievement) {
         image.className = "trophy-image";
         titleRow.appendChild(image);
 
+        /*
         const tier = document.createElement("span");
         tier.className = "trophy-tier " + achievement.tier;
         tier.textContent = achievement.tier.toUpperCase();
-        titleRow.appendChild(tier);
+        titleRow.appendChild(tier);*/
 
         const image2 = document.createElement("img");
         image2.src = "i/ps-black.png";
@@ -335,15 +256,7 @@ function showAchievementNotification(game, achievement) {
         titleRow.appendChild(image2);          
 
     }
-/*
-    // MYTHIC LABEL
-    if (achievement.tier == "mythic") {
-        const label = document.createElement("span");
-        label.className = "mythic-label";
-        label.textContent = "MYTHIC";
-        titleRow.appendChild(label);
-    }    
-*/
+
     // XBOX GAMERSCORE
     if (isXbox && achievement.tier != "mythic") {
         const score = document.createElement("span");
@@ -475,7 +388,6 @@ function showAchievementNotification(game, achievement) {
 
 }
 
-
 // =================================
 // ACHIEVEMENT HOLOGRAPHIC HOVER EFFECT
 // =================================
@@ -530,63 +442,39 @@ function addAchievementHolographicEffect(toast) {
 // =================================
 // RENDER ACHIEVEMENTS
 // =================================
-function renderAchievements() {
+function renderAchievements(loc) {
 
-    const container = document.getElementById("gameContainer");
-
-    // clear
-    container.innerHTML = "";
-
-    let gameY = 0;
-    const GAME_VERTICAL_GAP = 0; // Space between games, in pixels.
-    const GAME_COLUMN1_X = 0;
-    const GAME_COLUMN2_X = 460;
-    const GAME_COLUMN3_X = 930;
-    const GAME_Y = 680;
-    const GAME_Y_NZ = 0;
+    const container = document.getElementById("achievement-content-"+loc);
 
     // LOOP GAMES
     games.forEach(game => {
 
+        // only draw those belonging in the space
+        if(loc == 0 && !(game.id >= 900) )
+            return;        
+        if(loc == 1 && !(game.id >= 100 && game.id < 200) )
+            return;
+        else if(loc == 2 && !(game.id >= 200 && game.id < 300) )        
+            return;
+        else if(loc == 3 && !(game.id >= 300 && game.id < 400) )        
+            return;
+        else if(loc == 4 && !(game.id >= 400 && game.id < 500) )        
+            return;             
+
         // declare so it can be used outside stack scope
         let achievementStyle = "";
 
+        // create game section
         const section = document.createElement("section");
         section.className = "game-section";
-
-        // add node ID
         section.id = "node" + game.id ;        
+        section.dataset.gameId = game.id;
 
-        // X positioning
-        let gameX = 0;        
-        if(game.id < 200){
-            gameX = GAME_COLUMN1_X;
-        } else if(game.id < 300){
-            gameX = GAME_COLUMN2_X;
-        } else if(game.id < 400){
-            gameX = GAME_COLUMN3_X;
-        } else if(game.id >= 900){
-            gameX = GAME_COLUMN3_X;
-        }
-
-        // Reset the Y position for each first game in a column
-        // Every following game is placed below the previous game's rendered height,
-        if(game.id == 100 || game.id == 200 || game.id == 300){
-            gameY = GAME_Y;
-        } else if(game.id == 900){
-            gameY = GAME_Y_NZ;
-        }
         // optional Y-offset
         if(game.y_offset != null)
         {
-            gameY += game.y_offset;
+            section.style.setProperty("margin-top", `${game.y_offset}px`);
         }
-
-        section.style.setProperty("--game-x", `${gameX}px`);
-        section.style.setProperty("--game-y", `${gameY}px`);
-        section.dataset.x = gameX;
-        section.dataset.y = gameY;
-        section.dataset.gameId = game.id;
 
         // ACHIEVEMENT STACK
         const stack = document.createElement("div");
@@ -634,8 +522,7 @@ function renderAchievements() {
             if (achievement.tier != null)
             {
                 toast.classList.add("tier-" + achievement.tier);
-            }        
-     
+            }         
 
             // ICON
             const icon = document.createElement("div");
@@ -700,17 +587,6 @@ function renderAchievements() {
                 titleRow.appendChild(image2);                
             }
 
-            // MYTHIC LABEL
-            /*
-            if (achievement.tier == "mythic") {
-
-                const mythicLabel = document.createElement("span");
-                mythicLabel.className = "mythic-label";
-                mythicLabel.textContent = "MYTHIC";
-                titleRow.appendChild(mythicLabel);
-            }
-            */
-
             // ACHIEVEMENT TITLE
             const title = document.createElement("div");
             title.className = "achievement-title";
@@ -728,22 +604,71 @@ function renderAchievements() {
                 label.className = "achievement-label";
                 label.textContent = achievement.label;
                 titleRow.appendChild(label);
-
             }
 
             // TOOLTIP
+            /*
             if(achievement.tooltip != null) {
                 const tooltip = document.createElement("div");
                 tooltip.className = "achievement-tooltip";
                 tooltip.textContent = achievement.tooltip ;
                 toast.append(tooltip);
-            }
-
+            }*/
+            
             // assemble content
             content.append(titleRow, description);
 
             // assemble achievement toast
             toast.append(icon, content);
+
+            // FIGCAPTION
+            if(achievement.figure != null) {
+
+                // 0 = L or R for left/right side
+                // 1 = thumbbail image name
+                // 2 = full image name (optional)
+                let data = achievement.figure.split("|");
+                const data_side = data[0];
+                const data_img_th = data[1];
+                const data_img_full = data[2];
+
+                const figure = document.createElement("figure");
+                const mTop = ((achievement.id - 1) * 65) - 30;
+                figure.style.setProperty("margin-top", `${mTop}px`);
+
+                // tilt and side
+                if(data_side == "L")
+                    figure.className = "tilt-left";
+                else
+                    figure.className = "tilt-right";
+
+                // img
+                const img = document.createElement("img");
+                img.src = "i/" + data_img_th;
+                
+                if(achievement.nozombie != null)
+                    img.className = "nz";
+        
+                // full img available
+                if(data_img_full != null)
+                {
+                    img.className = "thumbnail";
+                    img.setAttribute('data-full', "i/"+ data_img_full);
+                }
+
+                figure.append(img);
+
+                // caption
+                if(achievement.caption != null)
+                {
+                    const cap  = document.createElement("figcaption");
+                    cap.className = "ach-fig-cap";
+                    cap.innerHTML = achievement.caption;
+                    figure.append(cap);
+                }
+                
+               stack.appendChild(figure)
+            }            
 
             // ADD HOLOGRAPHIC/FOIL/SHINE TO MYTHIC/PLATINUM ETC
             if(achievement.tier == "mythic" || achievement.tier == "platinum" || achievement.tier == "mastery")
@@ -770,7 +695,7 @@ function renderAchievements() {
 
         // NEW icon if applicable
         /*
-        if (1) {
+        if (0) {
             const slot = document.createElement("span");
             slot.className = "image-slot";   
 
@@ -783,7 +708,7 @@ function renderAchievements() {
             slot.append(image);
             heading.append(slot);
         } 
-*/
+        */
        
         // platform/system abbreviation
         const gamePlatform = document.createElement("span");
@@ -826,10 +751,6 @@ function renderAchievements() {
         section.appendChild(heading);        
         container.appendChild(section);
 
-        // Measure the rendered game section and position the next game below it.
-        // scrollHeight also accounts for content extending beyond the section's box.
-        const sectionHeight = Math.max(section.offsetHeight, section.scrollHeight);
-        gameY = gameY + sectionHeight + GAME_VERTICAL_GAP;
     });
 }
 
@@ -856,14 +777,10 @@ window.addNewBlood = function (x, y) {
 window.addNewBlood = function (x, y, parent) {
 
     const img  = document.createElement("img");
+    img.className = "new-splatter";
     img.src = "i/new.png";
     img.alt = "";
-    img.style["position"] = "absolute";
-    img.style["width"] = "78px";
-    img.style["height"] = "96px";
-    img.style["z-index"] = "999";
-    img.style["left"] = `${x-100}px`;
-    img.style["margin-top"] = `0px`;
+    //img.style["left"] = `${x-100}px`;
     parent.appendChild(img);
 }
 
@@ -889,7 +806,7 @@ function addNewest() {
             }
         });
 
-        content = content + "<a href='#node" + element + "'>" + title + "</a> &nbsp &nbsp ";
+        content = content + "· <a href='#node" + element + "'>" + title + "</a> &nbsp";
 
         // add NEW! blood splatters
         // find game heading to position img next to it

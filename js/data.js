@@ -1,12 +1,7 @@
 // =================================
-// NEW! SPLATTER DATA
-// =================================
-//addNewBlood(-260, 3380);
-//addNewBlood(-270, 3600);
-//addNewBlood(-750, 2030);
-
 // LATEST ADDITIONS
-let newest = [105, 350, 209, 208];
+// =================================
+let newest = [105, 400, 209, 208];
 
 // =================================
 // ACHIEVEMENT DATA
@@ -158,6 +153,7 @@ let games = [
                 score: 25,
                 image: "drctyd_676084.png",
                 label: "❕Hardcore",
+                figure: "R|drctyd_th.jpg|drctyd.webp",  
             },        
         ]
     },    
@@ -184,7 +180,7 @@ let games = [
             },
             {
                 id: 3,
-                style: "xboxseries",
+                style: "xbox360",
                 title: "✦ Mythic ✦ Achievement",
                 description: "Complete all original achievements for this game.",
                 score: 0,
@@ -234,6 +230,7 @@ let games = [
                 description: "Clear the game on the highest difficulty.",
                 image: "re4_2.jpg",
                 label: "VR 🥽",
+                figure: "R|re4vr.webp",                   
             },  
         ]
     }, 
@@ -300,6 +297,9 @@ let games = [
                 title: "Ghost of a Chance",
                 description: "Finish the game in Invisible Enemy mode.",
                 score: 100,
+                figure: "R|re1r_tyrant.webp", 
+                caption: "Knife v Tyrant",
+                
             },
             {
                 id: 3,
@@ -352,6 +352,7 @@ let games = [
                 title: "Sizzling Scarlet Hero",
                 description: "Complete Claire's story on \"Hardcore\" with an S rank.",
                 score: 50,
+                figure: "R|re2r_th.jpg|re2r.jpg",                 
             },
             {
                 id: 3,
@@ -406,6 +407,7 @@ let games = [
                 title: "Jill Valentine",
                 description: "Complete the game with an S rank on Inferno.",
                 score: 50,
+                figure: "R|re3r_th.jpg|re3r.webp",                
             },
             {
                 id: 3,
@@ -519,6 +521,7 @@ let games = [
                 title: "Minimalist",
                 description: "Complete the story using only knives and handguns. ",
                 score: 30,
+                figure: "R|re4r_pro_splus_th.jpg|re4r_pro_splus.webp", 
             },
             {
                 id: 3,
@@ -533,6 +536,7 @@ let games = [
                 title: "Silent Stranger",
                 description: "Complete the story without talking to the Merchant.",
                 score: 30,
+                figure: "L|re4r_notime_th.jpg|re4r_notime.jpg", 
             },
             {
                 id: 5,
@@ -555,7 +559,7 @@ let games = [
     },
     {
         id: 209,
-        name: "Resident Evil Code: Veronica X HD",
+        name: "RE Code: Veronica X HD",
         completion: "1000G",
 
         achievements: [
@@ -572,6 +576,8 @@ let games = [
                 title: "Battle Master",
                 description: "Obtain an A-rank with all characters in Battle Game.",
                 score: 150,
+                figure: "R|recvxhd_arank_th.jpg|recvxhd_arank.webp",
+                caption: "<b>*A-RANK REWARD</b><br>⏱️ Time under 4:30<br>❤️‍🩹 NO First Aid<br>💾 NO Save or Retry", 
             },  
             {
                 id: 3,
@@ -813,6 +819,7 @@ let games = [
                 description: "Complete the story with any Permadeath setting.",
                 tier: "gold",
                 image: "tlou2_2.jpg",
+                figure: "R|tlou2_th.jpg|tlou2.webp", 
             },
             {
                 id: 3,
@@ -935,11 +942,11 @@ let games = [
         ]
     },
     {
-        id: 350,
+        id: 400,
         name: "OMG-Z",
         system: "PSP",
         completion: "mastered",
-        y_offset: 100,
+        //y_offset: 100,
 
         achievements: [
             {
@@ -959,6 +966,8 @@ let games = [
                 score: 25,
                 image: "omgz_510320.png",
                 label: "❕Hardcore",
+                figure: "R|omgz_leaderboard_th.png|omgz_leaderboard.png",
+                caption: "A familiar kill count on the leaderboard 😉",
             },        
             {
                 id: 3,
@@ -999,7 +1008,8 @@ let games = [
                 title: "It's a Bug Hunt",
                 description: "Eliminate 10000 Xenomorphs.",
                 score: 15,
-                nozombie: "XENOMORPHS",                
+                nozombie: "XENOMORPHS",
+                figure: "R|/aliensfe.webp",              
             }
         ]
     },
