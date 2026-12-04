@@ -7,6 +7,7 @@
     <title>Dyxtra.com, obviously</title>
     <link rel="stylesheet" type="text/css" href="./css/default.css">
     <link rel="stylesheet" type="text/css" href="./css/stack.css">
+    <link rel="stylesheet" type="text/css" href="./css/platform.css">
     <link rel="stylesheet" type="text/css" href="./css/timeline.css">
 </head>
 
@@ -56,8 +57,11 @@
 
     <!-- left column -->
     <div>
-        <img src="i/logo-dr.webp" style="width: 380px; height: 104px; margin-bottom: 15px;">
-        
+        <div style="position: relative;">
+            <img src="i/logo-dr.webp" style="position: relative; left: 0px; top: 0px; width: 380px; height: 104px; margin-bottom: 15px;">
+            <img src="i/dr.png" alt="" style="z-index: 1; position: absolute; left: 26px; top: -1px; width: 136px; height: 104px;">
+        </div>
+
         <!-- container for achievements -->
         <div id="achievement-content-1"></div>
 
@@ -239,7 +243,6 @@
 <script src="./js/main.js"></script>
 <script src="./js/blood.js"></script>
 <script src="./js/data.js"></script>
-<script src="./js/imgview.js"></script>
 
 <!-- build achievements -->
 <script>
@@ -269,6 +272,7 @@ alt="Web Analytics Made Easy - Statcounter"
 referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
 <!-- End of Statcounter Code -->
 
+<!-- Tidio -->
 <script src="https://code.tidio.co/ipyhprpgqcznjururxa67bd1cxb1w5rg.js" async></script>
 
 </body>
