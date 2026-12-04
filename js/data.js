@@ -26,6 +26,7 @@ let games = [
                 title: "7 Day Survivor",
                 description: "Survive for at least 7 days.",
                 score: 20,
+                figure: "R|dr7day_th.jpg|dr7day.webp",  
             },
             {
                 id: 3,
